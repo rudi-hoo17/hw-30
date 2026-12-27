@@ -9,7 +9,11 @@ import static java.util.stream.Collectors.toList;
 public class OrderService {
 
     public static void printOrders(List<Order> orders) {
-        orders.forEach(System.out::println);
+        orders.forEach(order -> System.out.println(
+                "Customer: " + order.getCustomer().getFullName()
+                        + ", total: " + order.getTotal()
+                        + ", home delivery: " + order.isHomeDelivery()
+        ));
     }
 
     public static List<Order> getMostExpensiveOrders(List<Order> orders, int n) {

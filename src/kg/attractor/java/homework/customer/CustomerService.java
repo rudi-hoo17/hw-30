@@ -24,16 +24,27 @@ public class CustomerService {
     }
 
     public static String getCustomerWithMaxTotal(List<Order> orders) {
-        return getTotalOrdersByCustomer(orders).entrySet().stream()
+        String customerName = getTotalOrdersByCustomer(orders).entrySet().stream()
                 .max((e1, e2) -> Double.compare(e1.getValue(), e2.getValue()))
                 .map(Map.Entry::getKey)
+                .orElse(null);
+
+        return orders.stream()
+                .filter(order -> order.getCustomer().getFullName().equals(customerName))
+                .map(Order::getCustomer)
+                .findFirst()
                 .orElse(null);
     }
 
     public static String getCustomerWithMinTotal(List<Order> orders) {
-        return getTotalOrdersByCustomer(orders).entrySet().stream()
+        String customerName = getTotalOrdersByCustomer(orders).entrySet().stream()
                 .min((e1, e2) -> Double.compare(e1.getValue(), e2.getValue()))
                 .map(Map.Entry::getKey)
                 .orElse(null);
-    }
+
+        return orders.stream()
+                .filter(order -> order.getCustomer().getFullName().equals(customerName))
+                .map(Order::getCustomer)
+                .findFirst()
+                .orElse(null);
 }
