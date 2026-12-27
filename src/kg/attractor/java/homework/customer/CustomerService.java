@@ -5,6 +5,7 @@ import kg.attractor.java.homework.domain.Order;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import kg.attractor.java.homework.domain.Customer;
 
 public class CustomerService {
 
@@ -23,7 +24,7 @@ public class CustomerService {
                 ));
     }
 
-    public static String getCustomerWithMaxTotal(List<Order> orders) {
+    public static Customer  getCustomerWithMaxTotal(List<Order> orders) {
         String customerName = getTotalOrdersByCustomer(orders).entrySet().stream()
                 .max((e1, e2) -> Double.compare(e1.getValue(), e2.getValue()))
                 .map(Map.Entry::getKey)
@@ -36,7 +37,7 @@ public class CustomerService {
                 .orElse(null);
     }
 
-    public static String getCustomerWithMinTotal(List<Order> orders) {
+    public static Customer  getCustomerWithMinTotal(List<Order> orders) {
         String customerName = getTotalOrdersByCustomer(orders).entrySet().stream()
                 .min((e1, e2) -> Double.compare(e1.getValue(), e2.getValue()))
                 .map(Map.Entry::getKey)
@@ -47,4 +48,5 @@ public class CustomerService {
                 .map(Order::getCustomer)
                 .findFirst()
                 .orElse(null);
+    }
 }
