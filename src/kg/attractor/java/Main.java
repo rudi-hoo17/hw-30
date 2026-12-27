@@ -1,5 +1,6 @@
 package kg.attractor.java;
 
+import kg.attractor.java.homework.HomeworkRunner;
 import kg.attractor.java.lesson.MovieCollection;
 
 public class Main {
@@ -8,6 +9,7 @@ public class Main {
 
         // это для занятия
         var movieCollection = MovieCollection.readFromJson();
+        HomeworkRunner.run();
 
         // это для домашки
         // выберите любое количество заказов, какое вам нравится.
